@@ -30,8 +30,8 @@ function header(s) {
   if (fetchFailed && lastFetchOk) right = `<span class="offline">Offline since ${esc(timeNow(lastFetchOk))}</span>`;
   else if (GIST && Date.now() - genMs > STALE_MS) right = `<span class="offline">Offline since ${esc(timeNow(new Date(genMs)))}</span>`;
   else if (s.header.offlineSince) right = `${esc(s.header.date)} · <span class="offline">Offline since ${esc(s.header.offlineSince)}</span>`;
-  else right = `${esc(s.header.date)} · <span title="updated">${esc(s.header.updated || "…")}</span>`;
-  return `<div class="head"><h1>Air and allergens</h1><div class="pomo-slot"></div><span class="small">${right}</span></div>`;
+  else right = `${esc(s.header.date)} · updated ${esc(s.header.updated || "…")}`;
+  return `<div class="topbar"><div class="pomo-slot"></div></div><div class="head"><h1>Air and allergens</h1><span class="small">${right}</span></div>`;
 }
 
 function risk(s) {
@@ -143,7 +143,7 @@ function html(s, level) {
 function render(s) {
   for (let level = 0; level <= 5; level++) {
     root.innerHTML = html(s, level);
-    mountPomodoro(root.querySelector(".pomo-slot")); // before measuring: it can affect the header's height
+    mountPomodoro(root.querySelector(".pomo-slot")); // before measuring: its strip takes height
     root.dataset.collapse = String(level);
     root.dataset.fits = String(root.scrollHeight <= root.clientHeight + 1);
     if (root.dataset.fits === "true") return;
@@ -152,7 +152,7 @@ function render(s) {
 
 function skeleton() {
   const t = (l) => `<div class="tile"><div class="label">${l}</div><div class="val"><span class="num skeleton">...</span></div><div>${chip("off")}</div></div>`;
-  root.innerHTML = `<div class="head"><h1>Air and allergens</h1><div class="pomo-slot"></div><span class="small">loading…</span></div>
+  root.innerHTML = `<div class="topbar"><div class="pomo-slot"></div></div><div class="head"><h1>Air and allergens</h1><span class="small">loading…</span></div>
     <section class="risk calm"><div class="kicker">MAIN RISK</div><div class="title skeleton">...</div></section>
     <div class="section"><h2>INDOOR</h2></div>
     <div class="tiles">${["Humidity", "Hours over 50%, 7d", "CO2 peak overnight", "PM2.5", "PM1", "Temperature"].map(t).join("")}</div>`;

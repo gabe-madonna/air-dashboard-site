@@ -110,10 +110,9 @@ h1, h2 { margin: 0; }
 
 .skeleton { color: var(--muted); }
 
-/* Pomodoro, middle of the header */
-.head { align-items: center; }
-.head h1, .head .small { white-space: nowrap; }
-.pomo-slot { flex: 0 1 auto; min-width: 0; display: flex; justify-content: center; }
+/* Pomodoro: its own strip above the dashboard, set apart by a hairline */
+.topbar { display: flex; justify-content: center; padding-bottom: 10px; margin-bottom: 2px; border-bottom: 1px solid var(--line); }
+.pomo-slot { display: flex; justify-content: center; }
 .pomo {
   --accent: var(--watch-fg);
   position: relative; display: inline-flex; align-items: center; gap: 1px; height: 22px; padding: 0 2px 0 4px;

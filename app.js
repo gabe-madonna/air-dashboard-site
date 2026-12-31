@@ -194,7 +194,11 @@ const loadedCode = codeHash().catch(() => null);
 setInterval(async () => {
   try {
     const [then, now] = [await loadedCode, await codeHash()];
-    if (then && now && then !== now && !document.querySelector(".pomo input")) location.reload();
+    if (then && now && then !== now && !document.querySelector(".pomo input")) {
+      // GitHub Pages lets browsers cache files for 10 min: refresh the cached copies first, or the reload runs old code
+      await Promise.all(CODE.map((f) => fetch(f, { cache: "reload" })));
+      location.reload();
+    }
   } catch {
     // offline: try again next time
   }

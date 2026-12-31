@@ -186,6 +186,20 @@ async function refresh() {
 skeleton();
 refresh();
 setInterval(refresh, GIST ? 120_000 : 60_000);
+// The data refreshes every minute but the page's own code doesn't: when app.js, pomodoro.js or style.css change
+// (a local edit, or a new GitHub Pages deploy), reload. A running pomodoro survives (it's in localStorage).
+const CODE = ["app.js", "pomodoro.js", "style.css"];
+const codeHash = async () => (await Promise.all(CODE.map((f) => fetch(f, { cache: "no-store" }).then((r) => (r.ok ? r.text() : ""))))).join("\u0000");
+const loadedCode = codeHash().catch(() => null);
+setInterval(async () => {
+  try {
+    const [then, now] = [await loadedCode, await codeHash()];
+    if (then && now && then !== now && !document.querySelector(".pomo input")) location.reload();
+  } catch {
+    // offline: try again next time
+  }
+}, 5 * 60_000);
+
 let resizeTimer;
 addEventListener("resize", () => {
   clearTimeout(resizeTimer);
